@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, sans-serif;
+
+  --color-acid: #7cfc00;
+  --color-acid-bright: #8cff1a;
+  --color-acid-deep: #5ec200;
+  --color-obsidian: #07090b;
+  --color-carbon: #0e1215;
+  --color-graphite: #161b20;
+  --color-steel: #252c33;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07090b;
+  color: #f4f7f5;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #7cfc00;
+  color: #07090b;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.animate-live-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
