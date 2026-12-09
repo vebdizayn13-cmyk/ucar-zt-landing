@@ -69,6 +69,63 @@ const HERO_SPECIALIZATIONS = [
   },
 ];
 
+const SERVICE_ARC_STYLE = [
+  {
+    code: "01",
+    accent: "#A3E635",
+    leftPx: 350,
+    nodeX: 308,
+    nodeY: 99,
+    cardY: 44,
+    elbow: true,
+  },
+  {
+    code: "02",
+    accent: "#F59E0B",
+    leftPx: 415,
+    nodeX: 354,
+    nodeY: 148,
+    cardY: 148,
+    elbow: false,
+  },
+  {
+    code: "03",
+    accent: "#EF4444",
+    leftPx: 460,
+    nodeX: 400,
+    nodeY: 252,
+    cardY: 252,
+    elbow: false,
+  },
+  {
+    code: "04",
+    accent: "#38BDF8",
+    leftPx: 460,
+    nodeX: 400,
+    nodeY: 356,
+    cardY: 356,
+    elbow: false,
+  },
+  {
+    code: "05",
+    accent: "#2DD4BF",
+    leftPx: 415,
+    nodeX: 354,
+    nodeY: 460,
+    cardY: 460,
+    elbow: false,
+  },
+  {
+    code: "06",
+    accent: "#FB923C",
+    leftPx: 350,
+    nodeX: 308,
+    nodeY: 509,
+    cardY: 564,
+    elbow: true,
+  },
+];
+
 export function LandingPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
@@ -244,61 +301,179 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. SERVICES (LIGHT SECTION): Photo + Title + Action Button only */}
+        {/* 2. SERVICES: Radial Hub + Orbital Arc + Dark Bevelled Capsule Pills */}
         <section
           id="services"
-          className="border-y border-zinc-200 bg-[#F5F6F8] py-16 sm:py-24 text-[#0E1013]"
+          className="border-y border-white/[0.08] bg-[#191C22] py-16 sm:py-24 text-[#F5F6F8]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-200">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DC2626]">
-                  НАПРЯМКИ РОБІТ
-                </p>
-                <h2 className="mt-2 font-display text-2xl sm:text-4xl font-light uppercase tracking-[0.06em] text-[#0E1013]">
-                  ПОСЛУГИ АВТОСЕРВІСУ
-                </h2>
-              </div>
-              <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#525866]">
-                Оберіть потрібний напрямок, щоб одразу записатися на візит або
-                уточнити вартість у майстра.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {SERVICES.map((service) => (
-                <article
-                  key={service.id}
-                  className="group flex flex-col justify-between border border-zinc-200/90 bg-white transition hover:border-[#0E1013]"
+            {/* Desktop Radial Arc Infographic (lg+) */}
+            <div className="hidden lg:block">
+              <div className="relative mx-auto h-[608px] w-full max-w-[1060px]">
+                {/* Orbital Arc & Connector Lines SVG */}
+                <svg
+                  viewBox="0 0 500 608"
+                  fill="none"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 top-0 h-[608px] w-[500px]"
                 >
-                  <div>
-                    <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-                      <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
+                  {/* Main curved orbital arc */}
+                  <path
+                    d="M 238.5 58 A 265 265 0 0 1 238.5 550"
+                    stroke="rgba(229,231,235,0.45)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  {/* Arc start & end cap dots */}
+                  <circle cx="238.5" cy="58" r="5" fill="#9CA3AF" />
+                  <circle cx="238.5" cy="550" r="5" fill="#9CA3AF" />
 
-                    <div className="px-6 pt-5 pb-4">
-                      <h3 className="font-display text-lg font-medium uppercase tracking-[0.04em] text-[#0E1013]">
-                        {service.title}
-                      </h3>
-                    </div>
-                  </div>
+                  {/* Connector lines + colored nodes */}
+                  {SERVICE_ARC_STYLE.map((node) => {
+                    const pathD = node.elbow
+                      ? `M ${node.nodeX} ${node.nodeY} L ${node.nodeX} ${node.cardY} L ${node.leftPx} ${node.cardY}`
+                      : `M ${node.nodeX} ${node.nodeY} L ${node.leftPx} ${node.cardY}`;
+                    return (
+                      <g key={node.code}>
+                        <path
+                          d={pathD}
+                          stroke="rgba(229,231,235,0.35)"
+                          strokeWidth="1.5"
+                        />
+                        <circle
+                          cx={node.nodeX}
+                          cy={node.nodeY}
+                          r="9"
+                          fill={node.accent}
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
 
-                  <div className="px-6 pb-6 pt-1">
+                {/* Central Left Circular Hub */}
+                <div
+                  className="absolute flex h-[272px] w-[272px] flex-col items-center justify-center rounded-full border-[8px] border-[#13161B] bg-gradient-to-br from-[#2B303A] via-[#1C2026] to-[#101216] p-7 text-center shadow-[0_22px_50px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.14)]"
+                  style={{ left: "4px", top: "168px" }}
+                >
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9CA3AF]">
+                    U.CAR.ZT
+                  </p>
+                  <h2 className="mt-2 font-display text-2xl font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
+                    ПОСЛУГИ СТО
+                  </h2>
+                  <div className="my-3.5 h-px w-20 bg-white/25" />
+                  <p className="text-xs leading-relaxed text-[#9CA3AF]">
+                    Оберіть напрямок, щоб одразу передати його у форму запису
+                    до майстра.
+                  </p>
+                </div>
+
+                {/* 6 Staggered Dark Capsule Service Cards */}
+                {SERVICES.map((service, idx) => {
+                  const cfg = SERVICE_ARC_STYLE[idx];
+                  if (!cfg) return null;
+                  return (
                     <button
+                      key={service.id}
                       type="button"
                       onClick={() => selectServiceForBooking(service.title)}
-                      className="flex h-11 w-full items-center justify-between border border-zinc-300 px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0E1013] transition group-hover:border-[#0E1013] hover:bg-[#0E1013] hover:text-white cursor-pointer"
+                      style={{
+                        left: `${cfg.leftPx}px`,
+                        top: `${cfg.cardY - 44}px`,
+                      }}
+                      className="group absolute flex h-[88px] w-[490px] xl:w-[580px] items-center justify-between gap-4 rounded-full border-[5px] border-[#0E1014] bg-gradient-to-r from-[#1D2128] via-[#262B34] to-[#2B313C] pl-2.5 pr-4 text-left shadow-[0_14px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 cursor-pointer"
                     >
-                      <span>Записатися на послугу</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <div className="flex items-center gap-4 min-w-0">
+                        <div className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#191C22] to-[#08090C] shadow-[inset_0_2px_6px_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.06]">
+                          <span
+                            className="font-display text-xl font-semibold tracking-wider"
+                            style={{ color: cfg.accent }}
+                          >
+                            {cfg.code}
+                          </span>
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3
+                            className="font-display text-[12.5px] xl:text-[15px] font-semibold uppercase tracking-[0.05em] xl:tracking-[0.06em] leading-snug"
+                            style={{ color: cfg.accent }}
+                          >
+                            {service.title}
+                          </h3>
+                          <p className="mt-1 text-xs text-[#B4BAC6] leading-snug">
+                            {service.highlights[0]}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5F6F8] transition group-hover:border-white group-hover:bg-white group-hover:text-[#0E1014]">
+                        <span>Запис</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </span>
                     </button>
-                  </div>
-                </article>
-              ))}
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Mobile & Tablet Stacked Capsule View (< lg) */}
+            <div className="lg:hidden space-y-6">
+              <div className="mx-auto flex max-w-md flex-col items-center text-center">
+                <div className="flex h-44 w-44 flex-col items-center justify-center rounded-full border-[6px] border-[#13161B] bg-gradient-to-br from-[#2B303A] via-[#1C2026] to-[#101216] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.5)]">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#9CA3AF]">
+                    U.CAR.ZT
+                  </p>
+                  <h2 className="mt-1.5 font-display text-lg font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
+                    ПОСЛУГИ СТО
+                  </h2>
+                  <div className="my-2.5 h-px w-14 bg-white/25" />
+                  <p className="text-[11px] leading-snug text-[#9CA3AF]">
+                    Оберіть послугу для запису
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3.5">
+                {SERVICES.map((service, idx) => {
+                  const cfg = SERVICE_ARC_STYLE[idx];
+                  if (!cfg) return null;
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => selectServiceForBooking(service.title)}
+                      className="group flex w-full items-center justify-between gap-3 rounded-[36px] border-[4px] border-[#0E1014] bg-gradient-to-r from-[#1D2128] via-[#262B34] to-[#2B313C] p-2 pr-3.5 text-left shadow-[0_10px_22px_rgba(0,0,0,0.4)] transition hover:border-white/25 cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#191C22] to-[#08090C] shadow-[inset_0_2px_5px_rgba(255,255,255,0.08)] ring-1 ring-white/[0.06]">
+                          <span
+                            className="font-display text-base font-semibold tracking-wider"
+                            style={{ color: cfg.accent }}
+                          >
+                            {cfg.code}
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <h3
+                            className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.05em] leading-snug"
+                            style={{ color: cfg.accent }}
+                          >
+                            {service.title}
+                          </h3>
+                          <p className="mt-0.5 text-[11px] text-[#B4BAC6] leading-snug">
+                            {service.highlights[0]}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-[#F5F6F8] transition group-hover:bg-white group-hover:text-[#0E1014]">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
