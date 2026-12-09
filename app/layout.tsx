@@ -1,27 +1,30 @@
 import type { Metadata } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+const montserrat = Montserrat({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "СТО U.CAR.ZT у Житомирі — Ремонт авто, BMW Service, Кондиціонери, Діагностика",
+  title: "СТО U.CAR.ZT — Автосервіс BMW та мультибренд у Житомирі",
   description:
-    "Автосервіс U.CAR.ZT у Житомирі (вул. Танкістів, 1). Профільна експертиза BMW та ремонт усіх марок авто: ГРМ, двигуни, АКПП, ходова, комп’ютерна діагностика, заправка кондиціонерів TEXA. Рейтинг 4.6 ★. Запис: +38 (098) 488-90-00.",
+    "Автосервіс U.CAR.ZT у Житомирі (вул. Танкістів, 1, р-н Крошня). Комп’ютерна діагностика, ГРМ, АКПП ZF, ходова та заправка кондиціонерів TEXA 710R. Запис з 09:00.",
   openGraph: {
     title: "СТО U.CAR.ZT — Автосервіс у Житомирі",
     description:
-      "Прозорий ремонт із фото- та відеозвітом у месенджер. Експертиза BMW, ТО, заправка кондиціонерів TEXA, діагностика.",
+      "Профільний сервіс BMW та всіх марок авто у Житомирі. Запис онлайн та за телефоном +38 (098) 488-90-00.",
     locale: "uk_UA",
     type: "website",
   },
@@ -33,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uk" className={`${manrope.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-sans antialiased bg-[#07090b] text-[#f4f7f5]">
+    <html lang="uk" className={`${manrope.variable} ${montserrat.variable}`}>
+      <body className="font-sans antialiased bg-[#07080A] text-[#F5F6F8]">
         {children}
       </body>
     </html>

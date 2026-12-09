@@ -29,6 +29,8 @@ export const SITE_CONFIG = {
   phoneDisplay: "+38 (098) 488-90-00",
   phoneShort: "098 488 90 00",
   phoneHref: "tel:+380984889000",
+  telegramUrl: "https://t.me/+380984889000",
+  viberUrl: "viber://chat?number=%2B380984889000",
   instagramHandle: "@u.car.zt",
   instagramUrl: "https://www.instagram.com/u.car.zt/",
   googleMapsUrl:

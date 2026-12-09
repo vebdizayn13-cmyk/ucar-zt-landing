@@ -2,44 +2,34 @@
 
 @theme inline {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-manrope), ui-sans-serif, sans-serif;
 
-  --color-acid: #74d126;
-  --color-acid-bright: #85e038;
-  --color-acid-deep: #56a814;
-  --color-obsidian: #07090b;
-  --color-carbon: #0e1215;
-  --color-graphite: #161b20;
-  --color-steel: #252c33;
+  --color-obsidian-base: #07080a;
+  --color-obsidian-elevated: #0f1115;
+  --color-obsidian-card: #13161b;
+  --color-obsidian-ink: #f5f6f8;
+  --color-obsidian-muted: #9ca3af;
+  --color-obsidian-crimson: #dc2626;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #07090b;
-  color: #f4f7f5;
+  background-color: #07080a;
+  color: #f5f6f8;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #74d126;
-  color: #07090b;
+  background-color: #f5f6f8;
+  color: #07080a;
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-}
-
-.animate-live-dot {
-  animation: pulse-dot 2.2s ease-in-out infinite;
 }

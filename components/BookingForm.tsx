@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, Loader2, PhoneCall, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Loader2, PhoneCall } from "lucide-react";
 import { SERVICES, SITE_CONFIG } from "@/lib/site-data";
 
 interface BookingFormProps {
@@ -13,7 +13,7 @@ interface BookingFormProps {
 
 export function BookingForm({
   defaultService = "",
-  source = "Hero-форма",
+  source = "Форма запису (Variant 3)",
   compact = false,
   onSuccess,
 }: BookingFormProps) {
@@ -23,7 +23,9 @@ export function BookingForm({
   const [service, setService] = useState(defaultService);
   const [comment, setComment] = useState("");
 
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [successText, setSuccessText] = useState("");
@@ -31,6 +33,9 @@ export function BookingForm({
   useEffect(() => {
     if (defaultService) {
       setService(defaultService);
+      setStatus("idle");
+      setErrorMessage("");
+      setFieldError(null);
     }
   }, [defaultService]);
 
@@ -48,7 +53,7 @@ export function BookingForm({
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 9) {
       setFieldError("phone");
-      setErrorMessage("Вкажіть коректний номер телефону, наприклад 098 488 90 00.");
+      setErrorMessage("Вкажіть коректний номер телефону, напр. 098 488 90 00.");
       return;
     }
 
@@ -78,14 +83,16 @@ export function BookingForm({
         setStatus("error");
         if (data.field) setFieldError(data.field);
         setErrorMessage(
-          data.error ?? "Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам."
+          data.error ??
+            "Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте."
         );
         return;
       }
 
       setStatus("success");
       setSuccessText(
-        data.message ?? "Заявку прийнято! Майстер зв’яжеться з вами найближчим часом."
+        data.message ??
+          "Заявку прийнято! Майстер зв’яжеться з вами найближчим часом."
       );
       setName("");
       setPhone("");
@@ -95,37 +102,37 @@ export function BookingForm({
     } catch {
       setStatus("error");
       setErrorMessage(
-        "Помилка з’єднання. Будь ласка, зателефонуйте +38 (098) 488-90-00."
+        "Помилка з’єднання. Зателефонуйте нам: +38 (098) 488-90-00."
       );
     }
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-[#74D126]/35 bg-[#0c120d] p-5 text-left">
+      <div className="border border-white/20 bg-[#0B0D11] p-6 text-[#F5F6F8]">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 shrink-0 text-[#74D126] mt-0.5" />
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-white mt-0.5" />
           <div>
-            <h4 className="font-display text-lg font-bold text-white">
-              Заявку надіслано!
+            <h4 className="font-display text-base font-medium uppercase tracking-[0.14em] text-white">
+              Заявку надіслано
             </h4>
-            <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
+            <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
               {successText}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-3">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#74D126] px-4 py-2.5 text-sm font-bold text-[#07090b] transition hover:bg-[#85E038]"
+                className="inline-flex items-center gap-2 bg-[#F5F6F8] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#07080A] transition hover:bg-white"
               >
-                <PhoneCall className="h-4 w-4" />
+                <PhoneCall className="h-3.5 w-3.5" />
                 {SITE_CONFIG.phoneShort}
               </a>
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-white/35 hover:text-white cursor-pointer"
+                className="border border-white/30 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F6F8] transition hover:border-white cursor-pointer"
               >
-                Надіслати ще одну
+                Нова заявка
               </button>
             </div>
           </div>
@@ -134,13 +141,16 @@ export function BookingForm({
     );
   }
 
+  const inputBase =
+    "h-11 w-full border bg-[#090B0E] px-3.5 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition";
+
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3">
-      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label
             htmlFor={`name-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
           >
             Ваше ім’я *
           </label>
@@ -148,24 +158,30 @@ export function BookingForm({
             id={`name-${source}`}
             type="text"
             autoComplete="name"
-            placeholder="Наприклад, Олександр"
+            placeholder="Напр., Олександр"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
-              if (fieldError === "name") setFieldError(null);
+              if (fieldError === "name") {
+                setFieldError(null);
+                setErrorMessage("");
+              }
             }}
-            className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
+            className={`${inputBase} ${
               fieldError === "name"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#74D126]"
+                : "border-white/15 focus:border-white/65"
             }`}
           />
+          {fieldError === "name" && errorMessage && (
+            <p className="mt-1.5 text-xs text-red-400">{errorMessage}</p>
+          )}
         </div>
 
         <div>
           <label
             htmlFor={`phone-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
           >
             Телефон *
           </label>
@@ -173,62 +189,83 @@ export function BookingForm({
             id={`phone-${source}`}
             type="tel"
             autoComplete="tel"
-            placeholder="+38 (098) 000-00-00"
+            placeholder="098 488 90 00"
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value);
-              if (fieldError === "phone") setFieldError(null);
+              if (fieldError === "phone") {
+                setFieldError(null);
+                setErrorMessage("");
+              }
             }}
-            className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
+            className={`${inputBase} ${
               fieldError === "phone"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#74D126]"
+                : "border-white/15 focus:border-white/65"
             }`}
           />
+          {fieldError === "phone" && errorMessage && (
+            <p className="mt-1.5 text-xs text-red-400">{errorMessage}</p>
+          )}
         </div>
       </div>
 
-      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label
             htmlFor={`car-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
           >
-            Марка та модель авто
+            Автомобіль
           </label>
           <input
             id={`car-${source}`}
             type="text"
-            placeholder="Напр., BMW F30 2.0 / VW Passat"
+            placeholder="Напр., BMW F30"
             value={car}
             onChange={(e) => setCar(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#74D126]"
+            className={`${inputBase} border-white/15 focus:border-white/65`}
           />
         </div>
 
         <div>
           <label
             htmlFor={`service-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
           >
-            Яка послуга цікавить
+            Послуга
           </label>
-          <select
-            id={`service-${source}`}
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white outline-none transition focus:border-[#74D126] truncate"
-          >
-            <option value="">Оберіть послугу</option>
-            {SERVICES.map((item) => (
-              <option key={item.id} value={item.title}>
-                {item.title}
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="flex h-11 w-full items-center justify-between gap-2 border border-white/15 bg-[#090B0E] px-3.5 text-sm transition peer-focus:border-white/65"
+            >
+              <span
+                className={`truncate ${
+                  service ? "text-[#F5F6F8]" : "text-[#7E8594]"
+                }`}
+              >
+                {service || "Оберіть послугу"}
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#9CA3AF]" />
+            </div>
+            <select
+              id={`service-${source}`}
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+              className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 bg-[#090B0E] text-[#F5F6F8]"
+            >
+              <option value="">Оберіть послугу</option>
+              {SERVICES.map((item) => (
+                <option key={item.id} value={item.title}>
+                  {item.title}
+                </option>
+              ))}
+              <option value="Інше питання / діагностика">
+                Інше питання / діагностика
               </option>
-            ))}
-            <option value="Інше питання / комплексна перевірка">
-              Інше питання / комплексна перевірка
-            </option>
-          </select>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -236,48 +273,50 @@ export function BookingForm({
         <div>
           <label
             htmlFor={`comment-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
           >
-            Коментар або симптоми (необов’язково)
+            Коментар або бажаний час
           </label>
           <textarea
             id={`comment-${source}`}
             rows={2}
-            placeholder="Опишіть коротко задачу, рік випуску або бажаний день візиту"
+            placeholder="Коротко опишіть задачу або зручний час візиту"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#74D126] resize-none"
+            className="w-full border border-white/15 bg-[#090B0E] px-3.5 py-2.5 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition focus:border-white/65 resize-none"
           />
         </div>
       )}
 
-      {errorMessage && (
-        <p className="rounded-lg border border-red-500/35 bg-red-950/40 px-3 py-2 text-xs font-medium text-red-200">
+      {!fieldError && errorMessage && (
+        <p className="border border-red-500/40 bg-red-950/30 px-3.5 py-2 text-xs text-red-300">
           {errorMessage}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#74D126] px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-[#07090b] shadow-[0_8px_24px_rgba(116,209,38,0.18)] transition hover:bg-[#85E038] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
-      >
-        {status === "submitting" ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Надсилаємо заявку...
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            Дізнатися вартість і записатися
-          </>
-        )}
-      </button>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="inline-flex h-12 items-center justify-center gap-2.5 bg-[#F5F6F8] px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#07080A] transition hover:bg-white active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        >
+          {status === "submitting" ? (
+            <>
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>Надсилаємо...</span>
+            </>
+          ) : (
+            <>
+              <span>Надіслати заявку</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </>
+          )}
+        </button>
 
-      <p className="text-[11px] leading-relaxed text-zinc-400 text-center">
-        Передзвонимо для уточнення деталей. Без спаму і нав’язування зайвих робіт.
-      </p>
+        <span className="text-[11px] text-[#9CA3AF]">
+          Відповідаємо з 09:00 · Без передоплати
+        </span>
+      </div>
     </form>
   );
 }
