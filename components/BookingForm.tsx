@@ -102,9 +102,9 @@ export function BookingForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-[#7CFC00]/40 bg-[#0c120d] p-5 text-left">
+      <div className="rounded-xl border border-[#74D126]/35 bg-[#0c120d] p-5 text-left">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 shrink-0 text-[#7CFC00] mt-0.5" />
+          <CheckCircle2 className="h-6 w-6 shrink-0 text-[#74D126] mt-0.5" />
           <div>
             <h4 className="font-display text-lg font-bold text-white">
               Заявку надіслано!
@@ -115,7 +115,7 @@ export function BookingForm({
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#7CFC00] px-4 py-2.5 text-sm font-bold text-[#07090b] transition hover:bg-[#8cff1a]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#74D126] px-4 py-2.5 text-sm font-bold text-[#07090b] transition hover:bg-[#85E038]"
               >
                 <PhoneCall className="h-4 w-4" />
                 {SITE_CONFIG.phoneShort}
@@ -157,7 +157,7 @@ export function BookingForm({
             className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
               fieldError === "name"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#7CFC00]"
+                : "border-white/15 focus:border-[#74D126]"
             }`}
           />
         </div>
@@ -182,7 +182,7 @@ export function BookingForm({
             className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
               fieldError === "phone"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#7CFC00]"
+                : "border-white/15 focus:border-[#74D126]"
             }`}
           />
         </div>
@@ -202,7 +202,7 @@ export function BookingForm({
             placeholder="Напр., BMW F30 2.0 / VW Passat"
             value={car}
             onChange={(e) => setCar(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#7CFC00]"
+            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#74D126]"
           />
         </div>
 
@@ -217,7 +217,7 @@ export function BookingForm({
             id={`service-${source}`}
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white outline-none transition focus:border-[#7CFC00] truncate"
+            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white outline-none transition focus:border-[#74D126] truncate"
           >
             <option value="">Оберіть послугу</option>
             {SERVICES.map((item) => (
@@ -246,7 +246,7 @@ export function BookingForm({
             placeholder="Опишіть коротко задачу, рік випуску або бажаний день візиту"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#7CFC00] resize-none"
+            className="w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#74D126] resize-none"
           />
         </div>
       )}
@@ -260,7 +260,7 @@ export function BookingForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#7CFC00] px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-[#07090b] shadow-[0_8px_28px_rgba(124,252,0,0.22)] transition hover:bg-[#8cff1a] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#74D126] px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-[#07090b] shadow-[0_8px_24px_rgba(116,209,38,0.18)] transition hover:bg-[#85E038] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
       >
         {status === "submitting" ? (
           <>

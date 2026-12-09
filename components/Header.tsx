@@ -22,21 +22,21 @@ export function Header({ onOpenModal }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Top info bar inspired by Reference 2 (Motix) in U.CAR.ZT colors */}
-      <div className="bg-[#7CFC00] text-[#07090b]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 py-1.5 text-xs font-bold">
+      {/* Subtle dark top info bar instead of harsh full-width neon */}
+      <div className="border-b border-white/10 bg-[#0d1115] text-zinc-300">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 py-2 text-xs font-medium">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href={SITE_CONFIG.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:underline"
+              className="inline-flex items-center gap-1.5 hover:text-white transition"
             >
-              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#74D126]" />
               <span>{SITE_CONFIG.address} (Крошня)</span>
             </a>
-            <span className="hidden md:inline-flex items-center gap-1.5 text-[#07090b]/85">
-              <Clock className="h-3.5 w-3.5 shrink-0" />
+            <span className="hidden md:inline-flex items-center gap-1.5 text-zinc-400">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
               <span>{SITE_CONFIG.hours}</span>
             </span>
           </div>
@@ -46,16 +46,16 @@ export function Header({ onOpenModal }: HeaderProps) {
               href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 hover:underline"
+              className="hidden sm:inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition"
             >
-              <Instagram className="h-3.5 w-3.5" />
+              <Instagram className="h-3.5 w-3.5 text-zinc-400" />
               <span>{SITE_CONFIG.instagramHandle}</span>
             </a>
             <a
               href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-1.5 font-extrabold hover:underline"
+              className="inline-flex items-center gap-1.5 font-bold text-white hover:text-[#85E038] transition"
             >
-              <PhoneCall className="h-3.5 w-3.5" />
+              <PhoneCall className="h-3.5 w-3.5 text-[#74D126]" />
               <span>{SITE_CONFIG.phoneDisplay}</span>
             </a>
           </div>
@@ -63,7 +63,7 @@ export function Header({ onOpenModal }: HeaderProps) {
       </div>
 
       {/* Main sticky navigation */}
-      <div className="border-b border-white/10 bg-[#07090b]/92 backdrop-blur-md">
+      <div className="border-b border-white/10 bg-[#07090b]/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
           <a href="#" className="focus:outline-none">
             <UcarLogo size={44} />
@@ -74,7 +74,7 @@ export function Header({ onOpenModal }: HeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-zinc-300 transition hover:text-[#7CFC00]"
+                className="text-sm font-semibold text-zinc-300 transition hover:text-white"
               >
                 {link.label}
               </a>
@@ -84,15 +84,15 @@ export function Header({ onOpenModal }: HeaderProps) {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href={SITE_CONFIG.phoneHref}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3.5 py-2.5 text-sm font-bold text-white transition hover:border-[#7CFC00]/60 hover:text-[#7CFC00]"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3.5 py-2.5 text-sm font-bold text-zinc-100 transition hover:border-white/35 hover:text-white"
             >
-              <PhoneCall className="h-4 w-4 text-[#7CFC00]" />
+              <PhoneCall className="h-4 w-4 text-[#74D126]" />
               {SITE_CONFIG.phoneShort}
             </a>
             <button
               type="button"
               onClick={() => onOpenModal()}
-              className="rounded-lg bg-[#7CFC00] px-4 py-2.5 text-sm font-extrabold text-[#07090b] transition hover:bg-[#8cff1a] active:scale-[0.98] cursor-pointer"
+              className="rounded-lg bg-[#74D126] px-4 py-2.5 text-sm font-extrabold text-[#07090b] transition hover:bg-[#85E038] active:scale-[0.98] cursor-pointer"
             >
               Записатися на СТО
             </button>
@@ -102,7 +102,7 @@ export function Header({ onOpenModal }: HeaderProps) {
             <a
               href={SITE_CONFIG.phoneHref}
               aria-label="Зателефонувати в СТО U.CAR.ZT"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#7CFC00]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#74D126]"
             >
               <PhoneCall className="h-5 w-5" />
             </a>
@@ -126,7 +126,7 @@ export function Header({ onOpenModal }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-base font-semibold text-zinc-200 hover:bg-white/5 hover:text-[#7CFC00]"
+                className="block rounded-lg px-3 py-2.5 text-base font-semibold text-zinc-200 hover:bg-white/5 hover:text-white"
               >
                 {link.label}
               </a>
@@ -138,7 +138,7 @@ export function Header({ onOpenModal }: HeaderProps) {
                   setMobileOpen(false);
                   onOpenModal();
                 }}
-                className="w-full rounded-lg bg-[#7CFC00] px-4 py-3 text-sm font-extrabold text-[#07090b] cursor-pointer"
+                className="w-full rounded-lg bg-[#74D126] px-4 py-3 text-sm font-extrabold text-[#07090b] cursor-pointer"
               >
                 Записатися на СТО
               </button>
@@ -148,7 +148,7 @@ export function Header({ onOpenModal }: HeaderProps) {
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-semibold text-zinc-200"
               >
-                <Instagram className="h-4 w-4 text-[#7CFC00]" />
+                <Instagram className="h-4 w-4 text-[#74D126]" />
                 Instagram {SITE_CONFIG.instagramHandle}
               </a>
             </div>

@@ -4,9 +4,9 @@
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, sans-serif;
 
-  --color-acid: #7cfc00;
-  --color-acid-bright: #8cff1a;
-  --color-acid-deep: #5ec200;
+  --color-acid: #74d126;
+  --color-acid-bright: #85e038;
+  --color-acid-deep: #56a814;
   --color-obsidian: #07090b;
   --color-carbon: #0e1215;
   --color-graphite: #161b20;
@@ -24,7 +24,7 @@ body {
 }
 
 ::selection {
-  background-color: #7cfc00;
+  background-color: #74d126;
   color: #07090b;
 }
 

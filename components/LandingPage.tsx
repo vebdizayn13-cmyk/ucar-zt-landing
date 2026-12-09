@@ -60,7 +60,7 @@ export function LandingPage() {
       <Header onOpenModal={openBookingModal} />
 
       <main>
-        {/* 1. HERO SECTION (Dark Motix aesthetic + Inline Booking Card from Reference 1) */}
+        {/* 1. HERO SECTION — 60% dark obsidian/workshop, 30% crisp white/zinc, 10% restrained #74D126 */}
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0">
             <img
@@ -68,22 +68,21 @@ export function LandingPage() {
               alt="Механік СТО U.CAR.ZT оглядає автомобіль на підйомнику"
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#07090b] via-[#07090b]/88 to-[#07090b]/45" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#07090b] via-[#07090b]/90 to-[#07090b]/45" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#07090b] via-transparent to-[#07090b]/40" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left: Value Proposition + CTAs + Google Rating */}
+              {/* Left: Crisp White Value Proposition + Primary CTA + Google Rating */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2.5 rounded-xl sm:rounded-full border border-[#7CFC00]/35 bg-[#7CFC00]/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-[#7CFC00]">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#7CFC00] animate-live-dot" />
+                <div className="inline-flex items-center gap-2.5 rounded-xl sm:rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] text-zinc-200 backdrop-blur-sm">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#74D126] animate-live-dot" />
                   <span>BMW Service Expertise · Усі марки авто · Житомир</span>
                 </div>
 
                 <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-white">
-                  Чесний ремонт авто у Житомирі{" "}
-                  <span className="text-[#7CFC00]">з фотозвітом у месенджер</span>
+                  Чесний ремонт авто у Житомирі з фотозвітом у месенджер
                 </h1>
 
                 <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-zinc-300">
@@ -95,27 +94,27 @@ export function LandingPage() {
                 <div className="flex flex-wrap items-center gap-3.5">
                   <a
                     href={SITE_CONFIG.phoneHref}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#7CFC00] px-6 py-3.5 text-sm sm:text-base font-extrabold text-[#07090b] shadow-[0_8px_30px_rgba(124,252,0,0.24)] transition hover:bg-[#8cff1a] active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#74D126] px-6 py-3.5 text-sm sm:text-base font-extrabold text-[#07090b] shadow-[0_8px_24px_rgba(116,209,38,0.18)] transition hover:bg-[#85E038] active:scale-[0.98]"
                   >
                     <PhoneCall className="h-4 w-4" />
                     Подзвонити: {SITE_CONFIG.phoneShort}
                   </a>
                   <a
                     href="#services"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3.5 text-sm sm:text-base font-bold text-white backdrop-blur-sm transition hover:border-[#7CFC00]/60 hover:bg-white/10"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3.5 text-sm sm:text-base font-bold text-white backdrop-blur-sm transition hover:border-white/45 hover:bg-white/10"
                   >
                     Обрати послугу
-                    <ArrowRight className="h-4 w-4 text-[#7CFC00]" />
+                    <ArrowRight className="h-4 w-4 text-zinc-300" />
                   </a>
                 </div>
 
-                {/* Trust Strip (Motix-inspired Google Rating bar) */}
+                {/* Trust Strip */}
                 <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
                   <a
                     href={SITE_CONFIG.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-[#0d1114]/90 px-4 py-2.5 backdrop-blur-sm transition hover:border-[#7CFC00]/50"
+                    className="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-[#0d1114]/90 px-4 py-2.5 backdrop-blur-sm transition hover:border-white/30"
                   >
                     <div className="flex items-center gap-0.5 text-amber-400">
                       {[...Array(5)].map((_, i) => (
@@ -127,14 +126,14 @@ export function LandingPage() {
                         {SITE_CONFIG.rating} з 5{" "}
                         <span className="font-normal text-zinc-400">на Google Maps</span>
                       </div>
-                      <div className="text-[11px] text-zinc-400 group-hover:text-[#7CFC00] transition">
+                      <div className="text-[11px] text-zinc-400 group-hover:text-zinc-200 transition">
                         {SITE_CONFIG.reviewsCount} відгуків · {SITE_CONFIG.fiveStarCount} оцінок 5★ ↗
                       </div>
                     </div>
                   </a>
 
                   <div className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
-                    <ShieldCheck className="h-5 w-5 text-[#7CFC00] shrink-0" />
+                    <ShieldCheck className="h-5 w-5 text-[#74D126] shrink-0" />
                     <span>
                       Станція <strong className="text-white">TEXA 710R</strong> · Без черг за записом
                     </span>
@@ -142,9 +141,9 @@ export function LandingPage() {
                 </div>
               </div>
 
-              {/* Right: Quick Lead Capture Card (Reference 1 structure in Dark Carbon + Acid Lime) */}
+              {/* Right: Quick Lead Capture Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-[#7CFC00]/35 bg-[#0c1013]/94 p-5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-md">
+                <div className="rounded-2xl border border-white/15 bg-[#0c1013]/95 p-5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75)] backdrop-blur-md">
                   <div className="mb-4 flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
                     <div>
                       <h2 className="font-display text-xl font-bold text-white">
@@ -154,7 +153,7 @@ export function LandingPage() {
                         Залиште контакти — майстер уточнить задачу й зорієнтує по вартості
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-md bg-[#7CFC00]/15 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7CFC00]">
+                    <span className="shrink-0 rounded-md border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-200">
                       Швидко
                     </span>
                   </div>
@@ -166,12 +165,12 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. SERVICES GRID (6 Cards with "Дізнатися вартість" — no invented pricing) */}
+        {/* 2. SERVICES GRID — Neutral resting cards that highlight on hover */}
         <section id="services" className="py-16 sm:py-20 bg-[#0b0e11] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7CFC00]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#96CE66]">
                   Напрямки роботи
                 </p>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -188,7 +187,7 @@ export function LandingPage() {
               {SERVICES.map((service) => (
                 <article
                   key={service.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11161b] transition duration-200 hover:-translate-y-0.5 hover:border-[#7CFC00]/45"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11161b] transition duration-200 hover:-translate-y-0.5 hover:border-white/25"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-black">
                     <img
@@ -197,7 +196,7 @@ export function LandingPage() {
                       className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#11161b] via-[#11161b]/20 to-transparent" />
-                    <span className="absolute top-3.5 left-3.5 rounded-md border border-[#7CFC00]/40 bg-[#07090b]/85 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7CFC00] backdrop-blur-sm">
+                    <span className="absolute top-3.5 left-3.5 rounded-md border border-white/15 bg-[#07090b]/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-sm">
                       {service.badge}
                     </span>
                   </div>
@@ -213,7 +212,7 @@ export function LandingPage() {
                     <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs sm:text-sm text-zinc-300">
                       {service.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 shrink-0 text-[#7CFC00] mt-0.5" />
+                          <Check className="h-4 w-4 shrink-0 text-[#74D126]/85 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -223,7 +222,7 @@ export function LandingPage() {
                       <button
                         type="button"
                         onClick={() => openBookingModal(service.title)}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-[#7CFC00]/50 bg-[#7CFC00]/10 px-4 py-3 text-sm font-bold text-[#7CFC00] transition hover:bg-[#7CFC00] hover:text-[#07090b] cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-bold text-zinc-100 transition hover:border-[#74D126] hover:bg-[#74D126] hover:text-[#07090b] cursor-pointer"
                       >
                         Дізнатися вартість
                         <ArrowRight className="h-4 w-4" />
@@ -236,7 +235,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. WHY U.CAR.ZT / CRAFT YOU CAN SEE (Reference 1 split showcase) */}
+        {/* 3. WHY U.CAR.ZT / CRAFT YOU CAN SEE */}
         <section id="about" className="py-16 sm:py-20 bg-[#07090b] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -250,7 +249,7 @@ export function LandingPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#07090b]/85 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#07090b]/85 px-4 py-3 backdrop-blur-md">
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-wider text-[#7CFC00]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-white">
                         BMW Service Maintenance &amp; Repair
                       </p>
                       <p className="text-xs text-zinc-300 mt-0.5">
@@ -261,7 +260,7 @@ export function LandingPage() {
                       href={SITE_CONFIG.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#7CFC00] hover:text-[#07090b] transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#74D126] hover:text-[#07090b] transition"
                     >
                       <Instagram className="h-3.5 w-3.5" />
                       {SITE_CONFIG.instagramHandle}
@@ -272,7 +271,7 @@ export function LandingPage() {
 
               <div className="lg:col-span-6 space-y-6">
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7CFC00]">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#96CE66]">
                     Підхід до роботи
                   </p>
                   <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -289,9 +288,9 @@ export function LandingPage() {
                   {TRUST_PILLARS.map((pillar) => (
                     <div
                       key={pillar.number}
-                      className="rounded-xl border border-white/10 bg-[#0e1215] p-4 sm:p-5 transition hover:border-[#7CFC00]/35"
+                      className="rounded-xl border border-white/10 bg-[#0e1215] p-4 sm:p-5 transition hover:border-white/25"
                     >
-                      <span className="font-display text-xs font-extrabold tracking-widest text-[#7CFC00]">
+                      <span className="font-display text-xs font-bold tracking-widest text-zinc-400">
                         {pillar.number}
                       </span>
                       <h3 className="mt-1.5 font-display text-base font-bold text-white">
@@ -308,11 +307,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. 3-STEP WORKFLOW (Reference 1 horizontal process bar) */}
+        {/* 4. 3-STEP WORKFLOW */}
         <section id="process" className="py-14 sm:py-16 bg-[#0e1215] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7CFC00]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#96CE66]">
                 Зручний сервіс без черг
               </p>
               <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -330,7 +329,7 @@ export function LandingPage() {
                     className="relative rounded-2xl border border-white/10 bg-[#07090b] p-6 flex flex-col items-start"
                   >
                     <div className="flex w-full items-center justify-between mb-4">
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#7CFC00]/35 bg-[#7CFC00]/10 text-[#7CFC00]">
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#74D126]">
                         <Icon className="h-6 w-6" />
                       </div>
                       <span className="font-display text-3xl font-extrabold text-white/15">
@@ -350,12 +349,12 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 5. REAL GOOGLE MAPS REVIEWS (Motix-inspired social proof) */}
+        {/* 5. REAL GOOGLE MAPS REVIEWS */}
         <section id="reviews" className="py-16 sm:py-20 bg-[#07090b] border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7CFC00]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#96CE66]">
                   Реальна репутація у Житомирі
                 </p>
                 <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -379,7 +378,7 @@ export function LandingPage() {
                   href={SITE_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#7CFC00] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#96CE66] hover:text-[#74D126] hover:underline"
                 >
                   Читати на карті
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -391,7 +390,7 @@ export function LandingPage() {
               {REVIEWS.map((review) => (
                 <article
                   key={review.author}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0e1215] p-6 transition hover:border-[#7CFC00]/30"
+                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0e1215] p-6 transition hover:border-white/25"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -417,7 +416,7 @@ export function LandingPage() {
                     <div className="font-display text-sm font-bold text-white">
                       {review.author}
                     </div>
-                    <div className="text-xs text-[#7CFC00] mt-0.5">
+                    <div className="text-xs text-zinc-400 mt-0.5">
                       {review.carOrContext}
                     </div>
                   </div>
@@ -427,14 +426,14 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. HIGH-CONTRAST CTA STRIP (Reference 1 "READY WHEN YOU ARE" in acid lime) */}
-        <section className="bg-[#7CFC00] text-[#07090b] py-10 sm:py-12">
+        {/* 6. SLEEK DARK CARBON CTA STRIP (instead of glaring solid neon wall) */}
+        <section className="bg-gradient-to-r from-[#0e1410] via-[#121914] to-[#0d120f] border-b border-[#74D126]/20 py-10 sm:py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight uppercase">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
                 Потрібна діагностика, ТО чи заправка кондиціонера?
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#07090b]/85">
+              <p className="mt-1.5 text-sm sm:text-base text-zinc-300">
                 Запишіться онлайн або зателефонуйте — підберемо зручний час візиту на Крошні.
               </p>
             </div>
@@ -443,15 +442,15 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => openBookingModal()}
-                className="rounded-lg bg-[#07090b] px-6 py-3.5 text-sm sm:text-base font-extrabold text-[#7CFC00] transition hover:bg-zinc-900 active:scale-[0.98] cursor-pointer"
+                className="rounded-lg bg-[#74D126] px-6 py-3.5 text-sm sm:text-base font-extrabold text-[#07090b] shadow-[0_8px_24px_rgba(116,209,38,0.18)] transition hover:bg-[#85E038] active:scale-[0.98] cursor-pointer"
               >
                 Залишити заявку
               </button>
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg border-2 border-[#07090b] px-5 py-3 text-sm sm:text-base font-extrabold text-[#07090b] transition hover:bg-[#07090b]/10"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-3.5 text-sm sm:text-base font-bold text-white transition hover:border-white/40 hover:bg-white/10"
               >
-                <PhoneCall className="h-4 w-4" />
+                <PhoneCall className="h-4 w-4 text-[#74D126]" />
                 {SITE_CONFIG.phoneShort}
               </a>
             </div>
@@ -465,7 +464,7 @@ export function LandingPage() {
               <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#11161b] p-6 sm:p-8">
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7CFC00]">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#96CE66]">
                       Як нас знайти
                     </p>
                     <h2 className="mt-2 font-display text-3xl font-extrabold text-white">
@@ -475,7 +474,7 @@ export function LandingPage() {
 
                   <div className="space-y-4 text-sm sm:text-base">
                     <div className="flex items-start gap-3.5">
-                      <MapPin className="h-5 w-5 shrink-0 text-[#7CFC00] mt-0.5" />
+                      <MapPin className="h-5 w-5 shrink-0 text-[#74D126] mt-0.5" />
                       <div>
                         <div className="font-bold text-white">{SITE_CONFIG.address}</div>
                         <div className="text-xs sm:text-sm text-zinc-400">
@@ -485,7 +484,7 @@ export function LandingPage() {
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <Clock className="h-5 w-5 shrink-0 text-[#7CFC00] mt-0.5" />
+                      <Clock className="h-5 w-5 shrink-0 text-[#74D126] mt-0.5" />
                       <div>
                         <div className="font-bold text-white">{SITE_CONFIG.hours}</div>
                         <div className="text-xs sm:text-sm text-zinc-400">
@@ -495,11 +494,11 @@ export function LandingPage() {
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <PhoneCall className="h-5 w-5 shrink-0 text-[#7CFC00] mt-0.5" />
+                      <PhoneCall className="h-5 w-5 shrink-0 text-[#74D126] mt-0.5" />
                       <div>
                         <a
                           href={SITE_CONFIG.phoneHref}
-                          className="font-display text-lg font-extrabold text-white hover:text-[#7CFC00] transition"
+                          className="font-display text-lg font-extrabold text-white hover:text-[#85E038] transition"
                         >
                           {SITE_CONFIG.phoneDisplay}
                         </a>
@@ -510,13 +509,13 @@ export function LandingPage() {
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <Instagram className="h-5 w-5 shrink-0 text-[#7CFC00] mt-0.5" />
+                      <Instagram className="h-5 w-5 shrink-0 text-[#74D126] mt-0.5" />
                       <div>
                         <a
                           href={SITE_CONFIG.instagramUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-bold text-white hover:text-[#7CFC00] transition"
+                          className="font-bold text-white hover:text-[#85E038] transition"
                         >
                           Instagram {SITE_CONFIG.instagramHandle}
                         </a>
@@ -533,7 +532,7 @@ export function LandingPage() {
                     href={SITE_CONFIG.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#7CFC00] px-4 py-3 text-sm font-extrabold text-[#07090b] transition hover:bg-[#8cff1a]"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#74D126] px-4 py-3 text-sm font-extrabold text-[#07090b] transition hover:bg-[#85E038]"
                   >
                     <Navigation className="h-4 w-4" />
                     Прокласти маршрут
@@ -541,7 +540,7 @@ export function LandingPage() {
                   <button
                     type="button"
                     onClick={() => openBookingModal()}
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-3 text-sm font-bold text-white transition hover:border-[#7CFC00]/60 hover:text-[#7CFC00] cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-3 text-sm font-bold text-white transition hover:border-white/40 hover:bg-white/5 cursor-pointer"
                   >
                     Записатися онлайн
                   </button>
@@ -569,19 +568,19 @@ export function LandingPage() {
           <UcarLogo size={42} subtitle="REPAIR & SERVICE · ESTD 2020 · ЖИТОМИР" />
 
           <nav className="flex flex-wrap items-center gap-5 text-sm text-zinc-400">
-            <a href="#services" className="hover:text-[#7CFC00] transition">
+            <a href="#services" className="hover:text-white transition">
               Послуги
             </a>
-            <a href="#about" className="hover:text-[#7CFC00] transition">
+            <a href="#about" className="hover:text-white transition">
               Чому ми
             </a>
-            <a href="#process" className="hover:text-[#7CFC00] transition">
+            <a href="#process" className="hover:text-white transition">
               Як працюємо
             </a>
-            <a href="#reviews" className="hover:text-[#7CFC00] transition">
+            <a href="#reviews" className="hover:text-white transition">
               Відгуки
             </a>
-            <a href="#contacts" className="hover:text-[#7CFC00] transition">
+            <a href="#contacts" className="hover:text-white transition">
               Контакти
             </a>
           </nav>
@@ -602,7 +601,7 @@ export function LandingPage() {
           aria-labelledby="booking-modal-title"
         >
           <div
-            className="relative w-full max-w-lg rounded-2xl border border-[#7CFC00]/40 bg-[#0c1013] p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
+            className="relative w-full max-w-lg rounded-2xl border border-white/15 bg-[#0c1013] p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -615,7 +614,7 @@ export function LandingPage() {
             </button>
 
             <div className="mb-5 pr-8">
-              <span className="inline-block rounded bg-[#7CFC00]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#7CFC00]">
+              <span className="inline-block rounded border border-white/10 bg-white/[0.06] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#96CE66]">
                 СТО U.CAR.ZT · Житомир
               </span>
               <h3
