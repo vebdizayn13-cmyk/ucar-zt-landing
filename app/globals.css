@@ -2,15 +2,17 @@
 
 @theme inline {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-display: var(--font-oswald), var(--font-manrope), ui-sans-serif, sans-serif;
 
-  --color-acid: #7cfc00;
-  --color-acid-bright: #8cff1a;
-  --color-acid-deep: #5ec200;
-  --color-obsidian: #07090b;
-  --color-carbon: #0e1215;
-  --color-graphite: #161b20;
-  --color-steel: #252c33;
+  --color-cream: #eae3cb;
+  --color-cream-light: #f4efe0;
+  --color-cream-mid: #e1d9be;
+  --color-olive: #3b4d24;
+  --color-olive-dark: #2a3819;
+  --color-olive-btn: #4c622e;
+  --color-gold: #e2b75b;
+  --color-ink: #1f2617;
+  --color-ink-muted: #4c5540;
 }
 
 html {
@@ -18,28 +20,22 @@ html {
 }
 
 body {
-  background-color: #07090b;
-  color: #f4f7f5;
+  background-color: #eae3cb;
+  color: #1f2617;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #7cfc00;
-  color: #07090b;
+  background-color: #3b4d24;
+  color: #f4efe0;
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+@media (min-width: 1024px) {
+  .hero-olive-wedge {
+    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
   }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-}
 
-.animate-live-dot {
-  animation: pulse-dot 2.2s ease-in-out infinite;
+  .craft-cream-wedge {
+    clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
+  }
 }

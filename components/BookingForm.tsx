@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CheckCircle2, Loader2, PhoneCall, Send } from "lucide-react";
+import { CheckCircle2, Loader2, PhoneCall } from "lucide-react";
 import { SERVICES, SITE_CONFIG } from "@/lib/site-data";
 
 interface BookingFormProps {
@@ -48,7 +48,7 @@ export function BookingForm({
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 9) {
       setFieldError("phone");
-      setErrorMessage("Вкажіть коректний номер телефону, наприклад 098 488 90 00.");
+      setErrorMessage("Вкажіть коректний номер телефону, напр. 098 488 90 00.");
       return;
     }
 
@@ -78,7 +78,7 @@ export function BookingForm({
         setStatus("error");
         if (data.field) setFieldError(data.field);
         setErrorMessage(
-          data.error ?? "Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте нам."
+          data.error ?? "Не вдалося надіслати заявку. Спробуйте ще раз або зателефонуйте."
         );
         return;
       }
@@ -95,37 +95,37 @@ export function BookingForm({
     } catch {
       setStatus("error");
       setErrorMessage(
-        "Помилка з’єднання. Будь ласка, зателефонуйте +38 (098) 488-90-00."
+        "Помилка з’єднання. Зателефонуйте нам: +38 (098) 488-90-00."
       );
     }
   }
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-[#7CFC00]/40 bg-[#0c120d] p-5 text-left">
+      <div className="rounded-lg border border-[#3B4D24]/30 bg-[#FAF7EE] p-4 text-[#1F2617]">
         <div className="flex items-start gap-3">
-          <CheckCircle2 className="h-6 w-6 shrink-0 text-[#7CFC00] mt-0.5" />
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-[#3B4D24] mt-0.5" />
           <div>
-            <h4 className="font-display text-lg font-bold text-white">
+            <h4 className="font-display text-lg font-bold uppercase tracking-wide text-[#2A3819]">
               Заявку надіслано!
             </h4>
-            <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
+            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4C5540]">
               {successText}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-3 flex flex-wrap gap-2">
               <a
                 href={SITE_CONFIG.phoneHref}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#7CFC00] px-4 py-2.5 text-sm font-bold text-[#07090b] transition hover:bg-[#8cff1a]"
+                className="inline-flex items-center gap-1.5 rounded bg-[#3B4D24] px-3.5 py-2 text-xs font-bold text-[#F4EFE0] transition hover:bg-[#2A3819]"
               >
-                <PhoneCall className="h-4 w-4" />
+                <PhoneCall className="h-3.5 w-3.5" />
                 {SITE_CONFIG.phoneShort}
               </a>
               <button
                 type="button"
                 onClick={() => setStatus("idle")}
-                className="rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-white/35 hover:text-white cursor-pointer"
+                className="rounded border border-[#2A3819]/25 px-3.5 py-2 text-xs font-semibold text-[#2A3819] hover:bg-[#EAE3CB] cursor-pointer"
               >
-                Надіслати ще одну
+                Нова заявка
               </button>
             </div>
           </div>
@@ -135,89 +135,77 @@ export function BookingForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3">
-      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+    <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div>
-          <label
-            htmlFor={`name-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
-          >
-            Ваше ім’я *
+          <label htmlFor={`name-${source}`} className="sr-only">
+            Ваше ім’я
           </label>
           <input
             id={`name-${source}`}
             type="text"
             autoComplete="name"
-            placeholder="Наприклад, Олександр"
+            placeholder="Ваше ім’я *"
             value={name}
             onChange={(e) => {
               setName(e.target.value);
               if (fieldError === "name") setFieldError(null);
             }}
-            className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
+            className={`h-10 w-full rounded border bg-white px-3 text-sm text-[#1F2617] placeholder:text-[#78806D] outline-none transition ${
               fieldError === "name"
-                ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#7CFC00]"
+                ? "border-red-600 focus:border-red-700"
+                : "border-[#C7BFA3] focus:border-[#3B4D24]"
             }`}
           />
         </div>
 
         <div>
-          <label
-            htmlFor={`phone-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
-          >
-            Телефон *
+          <label htmlFor={`phone-${source}`} className="sr-only">
+            Телефон
           </label>
           <input
             id={`phone-${source}`}
             type="tel"
             autoComplete="tel"
-            placeholder="+38 (098) 000-00-00"
+            placeholder="Телефон (098...) *"
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value);
               if (fieldError === "phone") setFieldError(null);
             }}
-            className={`w-full rounded-lg border bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition ${
+            className={`h-10 w-full rounded border bg-white px-3 text-sm text-[#1F2617] placeholder:text-[#78806D] outline-none transition ${
               fieldError === "phone"
-                ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-[#7CFC00]"
+                ? "border-red-600 focus:border-red-700"
+                : "border-[#C7BFA3] focus:border-[#3B4D24]"
             }`}
           />
         </div>
       </div>
 
-      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : "space-y-3"}>
+      <div className={compact ? "grid grid-cols-1 sm:grid-cols-2 gap-2.5" : "space-y-2.5"}>
         <div>
-          <label
-            htmlFor={`car-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
-          >
+          <label htmlFor={`car-${source}`} className="sr-only">
             Марка та модель авто
           </label>
           <input
             id={`car-${source}`}
             type="text"
-            placeholder="Напр., BMW F30 2.0 / VW Passat"
+            placeholder="Авто (напр., BMW F30)"
             value={car}
             onChange={(e) => setCar(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#7CFC00]"
+            className="h-10 w-full rounded border border-[#C7BFA3] bg-white px-3 text-sm text-[#1F2617] placeholder:text-[#78806D] outline-none transition focus:border-[#3B4D24]"
           />
         </div>
 
         <div>
-          <label
-            htmlFor={`service-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
-          >
-            Яка послуга цікавить
+          <label htmlFor={`service-${source}`} className="sr-only">
+            Оберіть послугу
           </label>
           <select
             id={`service-${source}`}
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="h-[42px] w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 text-sm text-white outline-none transition focus:border-[#7CFC00] truncate"
+            className="h-10 w-full rounded border border-[#C7BFA3] bg-white px-3 text-sm text-[#1F2617] outline-none transition focus:border-[#3B4D24] truncate"
           >
             <option value="">Оберіть послугу</option>
             {SERVICES.map((item) => (
@@ -225,8 +213,8 @@ export function BookingForm({
                 {item.title}
               </option>
             ))}
-            <option value="Інше питання / комплексна перевірка">
-              Інше питання / комплексна перевірка
+            <option value="Інше питання / діагностика">
+              Інше питання / діагностика
             </option>
           </select>
         </div>
@@ -234,25 +222,22 @@ export function BookingForm({
 
       {!compact && (
         <div>
-          <label
-            htmlFor={`comment-${source}`}
-            className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5"
-          >
-            Коментар або симптоми (необов’язково)
+          <label htmlFor={`comment-${source}`} className="sr-only">
+            Коментар
           </label>
           <textarea
             id={`comment-${source}`}
             rows={2}
-            placeholder="Опишіть коротко задачу, рік випуску або бажаний день візиту"
+            placeholder="Опишіть задачу або бажаний час візиту (необов’язково)"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full rounded-lg border border-white/15 bg-[#090c0e] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 outline-none transition focus:border-[#7CFC00] resize-none"
+            className="w-full rounded border border-[#C7BFA3] bg-white px-3 py-2 text-sm text-[#1F2617] placeholder:text-[#78806D] outline-none transition focus:border-[#3B4D24] resize-none"
           />
         </div>
       )}
 
       {errorMessage && (
-        <p className="rounded-lg border border-red-500/35 bg-red-950/40 px-3 py-2 text-xs font-medium text-red-200">
+        <p className="rounded border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-800">
           {errorMessage}
         </p>
       )}
@@ -260,24 +245,17 @@ export function BookingForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#7CFC00] px-5 py-3.5 text-sm font-extrabold uppercase tracking-wide text-[#07090b] shadow-[0_8px_28px_rgba(124,252,0,0.22)] transition hover:bg-[#8cff1a] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 rounded bg-[#4C622E] px-4 py-2.5 text-sm font-bold text-[#F4EFE0] shadow-sm transition hover:bg-[#3B4D24] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
       >
         {status === "submitting" ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            Надсилаємо заявку...
+            Надсилаємо...
           </>
         ) : (
-          <>
-            <Send className="h-4 w-4" />
-            Дізнатися вартість і записатися
-          </>
+          "Дізнатися вартість і записатися"
         )}
       </button>
-
-      <p className="text-[11px] leading-relaxed text-zinc-400 text-center">
-        Передзвонимо для уточнення деталей. Без спаму і нав’язування зайвих робіт.
-      </p>
     </form>
   );
 }
