@@ -126,6 +126,25 @@ const SERVICE_ARC_STYLE = [
   },
 ];
 
+const INSTAGRAM_HIGHLIGHTS = [
+  {
+    image: "/images/service-engine.jpg",
+    alt: "Заміна комплекту ГРМ та обслуговування двигуна в СТО U.CAR.ZT",
+  },
+  {
+    image: "/images/service-ac.jpg",
+    alt: "Заправка та діагностика автокондиціонерів на станції TEXA 710R",
+  },
+  {
+    image: "/images/service-diagnostics.jpg",
+    alt: "Комп’ютерна діагностика електронних систем автомобіля",
+  },
+  {
+    image: "/images/service-transmission.jpg",
+    alt: "Обслуговування автоматичних коробок передач та форсунок",
+  },
+];
+
 export function LandingPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
@@ -208,12 +227,12 @@ export function LandingPage() {
               {/* Two balanced, readable factual columns */}
               <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 max-w-lg text-xs sm:text-[13px] leading-relaxed text-[#B4BAC6]">
                 <p>
-                  Діагностика, заміна ГРМ, сервіс АКПП ZF, ремонт ходової та
-                  заправка кондиціонерів на стенді TEXA 710R.
+                  Обслуговуємо BMW та інші легкові авто: діагностика, ГРМ,
+                  АКПП ZF, ходова й кондиціонери TEXA 710R.
                 </p>
                 <p>
-                  Приймаємо на Крошні з 09:00. Погоджуємо вартість і час візиту
-                  телефоном або в месенджері.
+                  Приймаємо на Крошні з 09:00. Надішліть VIN у месенджер або
+                  залиште заявку для розрахунку вартості.
                 </p>
               </div>
 
@@ -301,10 +320,10 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. SERVICES: Radial Hub + Orbital Arc + Dark Bevelled Capsule Pills */}
+        {/* 2. SERVICES: White Canvas + 3D Circular Hub + Orbital Arc + Carved Capsule Pills */}
         <section
           id="services"
-          className="border-y border-white/[0.08] bg-[#191C22] py-16 sm:py-24 text-[#F5F6F8]"
+          className="border-y border-zinc-200 bg-white py-16 sm:py-24 text-[#111317]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Desktop Radial Arc Infographic (lg+) */}
@@ -320,13 +339,13 @@ export function LandingPage() {
                   {/* Main curved orbital arc */}
                   <path
                     d="M 238.5 58 A 265 265 0 0 1 238.5 550"
-                    stroke="rgba(229,231,235,0.45)"
+                    stroke="#CBD5E1"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
                   {/* Arc start & end cap dots */}
-                  <circle cx="238.5" cy="58" r="5" fill="#9CA3AF" />
-                  <circle cx="238.5" cy="550" r="5" fill="#9CA3AF" />
+                  <circle cx="238.5" cy="58" r="5" fill="#64748B" />
+                  <circle cx="238.5" cy="550" r="5" fill="#64748B" />
 
                   {/* Connector lines + colored nodes */}
                   {SERVICE_ARC_STYLE.map((node) => {
@@ -337,39 +356,43 @@ export function LandingPage() {
                       <g key={node.code}>
                         <path
                           d={pathD}
-                          stroke="rgba(229,231,235,0.35)"
-                          strokeWidth="1.5"
+                          stroke="#CBD5E1"
+                          strokeWidth="1.75"
                         />
                         <circle
                           cx={node.nodeX}
                           cy={node.nodeY}
                           r="9"
                           fill={node.accent}
+                          stroke="#FFFFFF"
+                          strokeWidth="2"
                         />
                       </g>
                     );
                   })}
                 </svg>
 
-                {/* Central Left Circular Hub */}
+                {/* Central Left 3D Circular Hub */}
                 <div
-                  className="absolute flex h-[272px] w-[272px] flex-col items-center justify-center rounded-full border-[8px] border-[#13161B] bg-gradient-to-br from-[#2B303A] via-[#1C2026] to-[#101216] p-7 text-center shadow-[0_22px_50px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.14)]"
-                  style={{ left: "4px", top: "168px" }}
+                  className="absolute flex h-[276px] w-[276px] items-center justify-center rounded-full bg-gradient-to-br from-[#3C424E] via-[#1B1F27] to-[#0B0D11] p-[8px] shadow-[0_24px_55px_rgba(15,17,22,0.28)]"
+                  style={{ left: "2px", top: "166px" }}
                 >
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9CA3AF]">
-                    U.CAR.ZT
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
-                    ПОСЛУГИ СТО
-                  </h2>
-                  <div className="my-3.5 h-px w-20 bg-white/25" />
-                  <p className="text-xs leading-relaxed text-[#9CA3AF]">
-                    Оберіть напрямок, щоб одразу передати його у форму запису
-                    до майстра.
-                  </p>
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_24%,#2F3540_0%,#1A1D24_58%,#101216_100%)] p-7 text-center shadow-[inset_0_1px_2px_rgba(255,255,255,0.16),inset_0_-10px_24px_rgba(0,0,0,0.65)]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9CA3AF]">
+                      U.CAR.ZT
+                    </p>
+                    <h2 className="mt-2 font-display text-2xl font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
+                      ПОСЛУГИ СТО
+                    </h2>
+                    <div className="my-3.5 h-px w-20 bg-white/25" />
+                    <p className="text-xs leading-relaxed text-[#B4BAC6]">
+                      Оберіть напрямок, щоб одразу передати його у форму запису
+                      до майстра.
+                    </p>
+                  </div>
                 </div>
 
-                {/* 6 Staggered Dark Capsule Service Cards */}
+                {/* 6 Staggered Dark Capsule Service Cards with Carved Crescent Pocket & 3D Round Button */}
                 {SERVICES.map((service, idx) => {
                   const cfg = SERVICE_ARC_STYLE[idx];
                   if (!cfg) return null;
@@ -380,37 +403,53 @@ export function LandingPage() {
                       onClick={() => selectServiceForBooking(service.title)}
                       style={{
                         left: `${cfg.leftPx}px`,
-                        top: `${cfg.cardY - 44}px`,
+                        top: `${cfg.cardY - 45}px`,
                       }}
-                      className="group absolute flex h-[88px] w-[490px] xl:w-[580px] items-center justify-between gap-4 rounded-full border-[5px] border-[#0E1014] bg-gradient-to-r from-[#1D2128] via-[#262B34] to-[#2B313C] pl-2.5 pr-4 text-left shadow-[0_14px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-white/25 cursor-pointer"
+                      className="group absolute flex h-[90px] w-[490px] xl:w-[580px] rounded-full bg-gradient-to-b from-[#2A2F38] to-[#0A0C10] p-[5px] text-left shadow-[0_16px_34px_rgba(15,17,22,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_rgba(15,17,22,0.3)] cursor-pointer"
                     >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <div className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#191C22] to-[#08090C] shadow-[inset_0_2px_6px_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.65)] ring-1 ring-white/[0.06]">
-                          <span
-                            className="font-display text-xl font-semibold tracking-wider"
-                            style={{ color: cfg.accent }}
-                          >
-                            {cfg.code}
-                          </span>
+                      <div className="relative flex h-full w-full items-center justify-between gap-4 overflow-hidden rounded-full bg-gradient-to-b from-[#2E343E] via-[#22262E] to-[#191C22] pl-2.5 pr-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
+                        {/* Signature Dark Curved Crescent Socket around the left orb */}
+                        <svg
+                          viewBox="0 0 132 80"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-0 top-0 h-full w-[132px]"
+                        >
+                          <path
+                            d="M 0 0 L 128 0 C 92 16 92 64 128 80 L 0 80 Z"
+                            fill="#101216"
+                          />
+                        </svg>
+
+                        <div className="relative z-10 flex items-center gap-6 min-w-0">
+                          {/* Glossy 3D Round Medallion Orb */}
+                          <div className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_24%,#3D4350_0%,#171A20_48%,#08090C_100%)] shadow-[0_6px_16px_rgba(0,0,0,0.85),inset_0_1px_2px_rgba(255,255,255,0.22)] ring-1 ring-white/[0.08] transition duration-200 group-hover:scale-105">
+                            <span
+                              className="font-display text-xl font-semibold tracking-wider"
+                              style={{ color: cfg.accent }}
+                            >
+                              {cfg.code}
+                            </span>
+                          </div>
+
+                          <div className="min-w-0">
+                            <h3
+                              className="font-display text-[12.5px] xl:text-[15px] font-semibold uppercase tracking-[0.05em] xl:tracking-[0.06em] leading-snug"
+                              style={{ color: cfg.accent }}
+                            >
+                              {service.title}
+                            </h3>
+                            <p className="mt-1 text-xs text-[#C4CAD4] leading-snug">
+                              {service.highlights[0]}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="min-w-0">
-                          <h3
-                            className="font-display text-[12.5px] xl:text-[15px] font-semibold uppercase tracking-[0.05em] xl:tracking-[0.06em] leading-snug"
-                            style={{ color: cfg.accent }}
-                          >
-                            {service.title}
-                          </h3>
-                          <p className="mt-1 text-xs text-[#B4BAC6] leading-snug">
-                            {service.highlights[0]}
-                          </p>
-                        </div>
+                        {/* Tactile Round Arrow Button */}
+                        <span className="relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#353B46_0%,#15181E_65%,#0B0D11_100%)] text-[#F5F6F8] shadow-[0_4px_12px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.18)] ring-1 ring-white/15 transition duration-200 group-hover:bg-white group-hover:bg-none group-hover:text-[#0E1014] group-hover:ring-white">
+                          <ArrowRight className="h-4 w-4" />
+                        </span>
                       </div>
-
-                      <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5F6F8] transition group-hover:border-white group-hover:bg-white group-hover:text-[#0E1014]">
-                        <span>Запис</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </span>
                     </button>
                   );
                 })}
@@ -420,17 +459,19 @@ export function LandingPage() {
             {/* Mobile & Tablet Stacked Capsule View (< lg) */}
             <div className="lg:hidden space-y-6">
               <div className="mx-auto flex max-w-md flex-col items-center text-center">
-                <div className="flex h-44 w-44 flex-col items-center justify-center rounded-full border-[6px] border-[#13161B] bg-gradient-to-br from-[#2B303A] via-[#1C2026] to-[#101216] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.5)]">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#9CA3AF]">
-                    U.CAR.ZT
-                  </p>
-                  <h2 className="mt-1.5 font-display text-lg font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
-                    ПОСЛУГИ СТО
-                  </h2>
-                  <div className="my-2.5 h-px w-14 bg-white/25" />
-                  <p className="text-[11px] leading-snug text-[#9CA3AF]">
-                    Оберіть послугу для запису
-                  </p>
+                <div className="flex h-48 w-48 items-center justify-center rounded-full bg-gradient-to-br from-[#3C424E] via-[#1B1F27] to-[#0B0D11] p-[6px] shadow-[0_18px_40px_rgba(15,17,22,0.22)]">
+                  <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_24%,#2F3540_0%,#1A1D24_58%,#101216_100%)] p-5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.16)]">
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[#9CA3AF]">
+                      U.CAR.ZT
+                    </p>
+                    <h2 className="mt-1.5 font-display text-lg font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
+                      ПОСЛУГИ СТО
+                    </h2>
+                    <div className="my-2.5 h-px w-14 bg-white/25" />
+                    <p className="text-[11px] leading-snug text-[#B4BAC6]">
+                      Оберіть послугу для запису
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -443,33 +484,47 @@ export function LandingPage() {
                       key={service.id}
                       type="button"
                       onClick={() => selectServiceForBooking(service.title)}
-                      className="group flex w-full items-center justify-between gap-3 rounded-[36px] border-[4px] border-[#0E1014] bg-gradient-to-r from-[#1D2128] via-[#262B34] to-[#2B313C] p-2 pr-3.5 text-left shadow-[0_10px_22px_rgba(0,0,0,0.4)] transition hover:border-white/25 cursor-pointer"
+                      className="group flex w-full rounded-[38px] bg-gradient-to-b from-[#2A2F38] to-[#0A0C10] p-[4px] text-left shadow-[0_12px_24px_rgba(15,17,22,0.18)] transition hover:-translate-y-0.5 cursor-pointer"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#191C22] to-[#08090C] shadow-[inset_0_2px_5px_rgba(255,255,255,0.08)] ring-1 ring-white/[0.06]">
-                          <span
-                            className="font-display text-base font-semibold tracking-wider"
-                            style={{ color: cfg.accent }}
-                          >
-                            {cfg.code}
-                          </span>
-                        </div>
-                        <div className="min-w-0">
-                          <h3
-                            className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.05em] leading-snug"
-                            style={{ color: cfg.accent }}
-                          >
-                            {service.title}
-                          </h3>
-                          <p className="mt-0.5 text-[11px] text-[#B4BAC6] leading-snug">
-                            {service.highlights[0]}
-                          </p>
-                        </div>
-                      </div>
+                      <div className="relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-[34px] bg-gradient-to-b from-[#2E343E] via-[#22262E] to-[#191C22] p-2 pr-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
+                        <svg
+                          viewBox="0 0 100 80"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-0 top-0 h-full w-[88px]"
+                        >
+                          <path
+                            d="M 0 0 L 96 0 C 70 16 70 64 96 80 L 0 80 Z"
+                            fill="#101216"
+                          />
+                        </svg>
 
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] text-[#F5F6F8] transition group-hover:bg-white group-hover:text-[#0E1014]">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
+                        <div className="relative z-10 flex items-center gap-4 min-w-0">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_24%,#3D4350_0%,#171A20_48%,#08090C_100%)] shadow-[0_4px_12px_rgba(0,0,0,0.8),inset_0_1px_1.5px_rgba(255,255,255,0.2)] ring-1 ring-white/[0.08]">
+                            <span
+                              className="font-display text-base font-semibold tracking-wider"
+                              style={{ color: cfg.accent }}
+                            >
+                              {cfg.code}
+                            </span>
+                          </div>
+                          <div className="min-w-0">
+                            <h3
+                              className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.05em] leading-snug"
+                              style={{ color: cfg.accent }}
+                            >
+                              {service.title}
+                            </h3>
+                            <p className="mt-0.5 text-[11px] text-[#C4CAD4] leading-snug">
+                              {service.highlights[0]}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#353B46_0%,#15181E_65%,#0B0D11_100%)] text-[#F5F6F8] ring-1 ring-white/15 transition group-hover:bg-white group-hover:bg-none group-hover:text-[#0E1014]">
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -478,194 +533,206 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. BOOKING & LOCATION: Action + Messengers + Route */}
+        {/* 2.5 INSTAGRAM LIVE WORKSHOP STRIP (@u.car.zt) */}
         <section
-          id="booking"
-          className="bg-[#0B0D11] py-16 sm:py-24 text-[#F5F6F8]"
+          id="instagram"
+          className="border-b border-zinc-200 bg-[#F6F7F9] py-14 sm:py-20 text-[#111317]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              {/* Left: Booking Form */}
-              <div className="lg:col-span-6 space-y-6">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DC2626]">
-                    ЗАПИС НА СЕРВІС
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl sm:text-4xl font-light uppercase tracking-[0.06em] text-[#F5F6F8]">
-                    ЗАПИШІТЬСЯ НА ВІЗИТ
-                  </h2>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#9CA3AF]">
-                    Вкажіть контакти та авто — майстер зв’яжеться з вами, щоб
-                    узгодити вартість робіт і зручний час заїзду.
-                  </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-zinc-200">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DC2626]">
+                  INSTAGRAM · {SITE_CONFIG.instagramHandle}
+                </p>
+                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-light uppercase tracking-[0.06em] text-[#111317]">
+                  РЕАЛЬНІ РОБОТИ В БОКСІ
+                </h2>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                <p className="max-w-sm text-xs sm:text-sm leading-relaxed text-[#525866]">
+                  Показуємо щоденний процес ремонту в Stories та Reels — від
+                  розбору вузлів до видачі справного авто.
+                </p>
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-2 border border-[#111317] px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#111317] transition hover:bg-[#111317] hover:text-white"
+                >
+                  <Instagram className="h-3.5 w-3.5" />
+                  <span>Відкрити Instagram</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {INSTAGRAM_HIGHLIGHTS.map((item) => (
+                <a
+                  key={item.image}
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative aspect-[4/3] overflow-hidden border border-zinc-200 bg-zinc-900 transition hover:-translate-y-0.5 hover:border-[#111317]"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. BOOKING & LOCATION: Unified Studio Command Split */}
+        <section
+          id="booking"
+          className="relative overflow-hidden bg-[#0A0B0E] py-16 sm:py-24 text-[#F5F6F8]"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/[0.08]">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#DC2626]">
+                  ЗАПИС ТА ЛОКАЦІЯ
+                </p>
+                <h2 className="mt-2 font-display text-2xl sm:text-4xl font-light uppercase tracking-[0.06em] text-[#F5F6F8]">
+                  ЗАПИШІТЬСЯ НА ВІЗИТ
+                </h2>
+              </div>
+              <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#9CA3AF]">
+                Залиште заявку онлайн або скиньте VIN-код і фото поломки в
+                месенджер — узгодимо вартість до початку робіт.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              {/* Left (6 cols): Clean Booking Form Card (no duplicate messenger row) */}
+              <div className="lg:col-span-6 flex flex-col justify-center border border-white/[0.12] bg-gradient-to-b from-[#14171D] to-[#0E1015] p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/[0.08]">
+                  <div>
+                    <h3 className="font-display text-lg font-medium uppercase tracking-[0.08em] text-[#F5F6F8]">
+                      ОНЛАЙН-ЗАЯВКА
+                    </h3>
+                    <p className="mt-1 text-xs text-[#9CA3AF]">
+                      Передзвонимо для підтвердження часу
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D1D5DB]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                    З 09:00 · Без передоплати
+                  </span>
                 </div>
 
-                <div className="border border-white/[0.1] bg-[#101318] p-6 sm:p-8">
-                  <BookingForm
-                    defaultService={inlineService}
-                    source="Форма запису (Variant 3)"
+                <BookingForm
+                  defaultService={inlineService}
+                  source="Форма запису (Variant 3)"
+                />
+              </div>
+
+              {/* Right (6 cols): Pure Workshop Photo (or Interactive Map when toggled from strip below) */}
+              <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[360px] lg:min-h-0 overflow-hidden border border-white/[0.12] bg-[#0E1015] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                {showInteractiveMap ? (
+                  <iframe
+                    title="Розташування СТО U.CAR.ZT на карті Google Maps"
+                    src={SITE_CONFIG.googleMapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full min-h-[300px] border-0"
                   />
+                ) : (
+                  <img
+                    src="/images/workshop-bay.jpg"
+                    alt="Бокс автосервісу U.CAR.ZT на вул. Танкістів, 1 у Житомирі"
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Compact Contact & Location Strip Below Form + Photo */}
+            <div
+              id="location"
+              className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/[0.12] bg-gradient-to-b from-[#14171D] to-[#0E1015] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]"
+            >
+              {/* 1. Address */}
+              <div className="flex items-start gap-3 p-4 sm:p-5">
+                <MapPin className="h-4 w-4 shrink-0 text-[#DC2626] mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
+                    Адреса СТО
+                  </div>
+                  <div className="mt-1 text-xs sm:text-[13px] font-medium text-[#F5F6F8]">
+                    {SITE_CONFIG.address}
+                  </div>
                 </div>
               </div>
 
-              {/* Right: Address, Hours, Direct Messengers & Workshop/Map */}
-              <div id="location" className="lg:col-span-6 space-y-6">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#A8B0BC]">
-                    КОНТАКТИ ТА АДРЕСА
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl sm:text-4xl font-light uppercase tracking-[0.06em] text-[#F5F6F8]">
-                    ЯК НАС ЗНАЙТИ
-                  </h2>
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#9CA3AF]">
-                    Прийом на Крошні з 09:00. Для швидкого зв’язку пишіть у
-                    Telegram чи Viber або телефонуйте напряму.
-                  </p>
+              {/* 2. Phone */}
+              <div className="flex items-start gap-3 p-4 sm:p-5">
+                <PhoneCall className="h-4 w-4 shrink-0 text-[#DC2626] mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
+                    Телефон майстра
+                  </div>
+                  <a
+                    href={SITE_CONFIG.phoneHref}
+                    className="mt-1 block font-display text-base font-medium tracking-wider text-[#F5F6F8] transition hover:text-white hover:underline underline-offset-4"
+                  >
+                    {SITE_CONFIG.phoneDisplay}
+                  </a>
                 </div>
+              </div>
 
-                <div className="border border-white/[0.1] bg-[#101318]">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-                    <div className="p-5 space-y-4">
-                      <div className="flex items-start gap-3">
-                        <MapPin className="h-4 w-4 shrink-0 text-[#DC2626] mt-0.5" />
-                        <div>
-                          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
-                            Адреса СТО
-                          </div>
-                          <div className="mt-1 text-sm font-medium text-[#F5F6F8]">
-                            {SITE_CONFIG.address}
-                          </div>
-                          <div className="mt-0.5 text-xs text-[#9CA3AF]">
-                            {SITE_CONFIG.district}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <Clock className="h-4 w-4 shrink-0 text-[#9CA3AF] mt-0.5" />
-                        <div>
-                          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
-                            Графік роботи
-                          </div>
-                          <div className="mt-1 text-sm font-medium text-[#F5F6F8]">
-                            {SITE_CONFIG.hours}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-5 space-y-4">
-                      <div className="flex items-start gap-3">
-                        <PhoneCall className="h-4 w-4 shrink-0 text-[#DC2626] mt-0.5" />
-                        <div>
-                          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
-                            Телефон майстра
-                          </div>
-                          <a
-                            href={SITE_CONFIG.phoneHref}
-                            className="mt-1 block text-sm font-semibold tracking-wider text-[#F5F6F8] hover:text-white underline-offset-4 hover:underline"
-                          >
-                            {SITE_CONFIG.phoneDisplay}
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-3">
-                        <Instagram className="h-4 w-4 shrink-0 text-[#9CA3AF] mt-0.5" />
-                        <div>
-                          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
-                            Instagram
-                          </div>
-                          <a
-                            href={SITE_CONFIG.instagramUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-1 block text-sm font-medium text-[#F5F6F8] hover:underline underline-offset-4"
-                          >
-                            {SITE_CONFIG.instagramHandle}
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Direct Telegram & Viber bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-white/[0.08] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-                    <a
-                      href={SITE_CONFIG.telegramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-12 items-center justify-center gap-2.5 px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5E7EB] transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      <TelegramIcon className="h-4 w-4 text-[#29B6F6]" />
-                      <span>Написати в Telegram</span>
-                    </a>
-                    <a
-                      href={SITE_CONFIG.viberUrl}
-                      className="flex h-12 items-center justify-center gap-2.5 px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5E7EB] transition hover:bg-white/[0.04] hover:text-white"
-                    >
-                      <ViberIcon className="h-4 w-4 text-[#8B7CF6]" />
-                      <span>Написати у Viber</span>
-                    </a>
-                  </div>
+              {/* 3. Messengers */}
+              <div className="flex flex-col justify-center gap-2 p-4 sm:p-5 sm:border-t lg:border-t-0 border-white/[0.08]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
+                  Месенджери · VIN або фото
                 </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={SITE_CONFIG.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-[#E5E7EB] transition hover:border-[#29B6F6] hover:text-white"
+                  >
+                    <TelegramIcon className="h-3.5 w-3.5 text-[#29B6F6]" />
+                    <span>Telegram</span>
+                  </a>
+                  <a
+                    href={SITE_CONFIG.viberUrl}
+                    className="inline-flex h-9 items-center gap-1.5 border border-white/15 bg-white/[0.03] px-3 text-[11px] font-medium text-[#E5E7EB] transition hover:border-[#8B7CF6] hover:text-white"
+                  >
+                    <ViberIcon className="h-3.5 w-3.5 text-[#8B7CF6]" />
+                    <span>Viber</span>
+                  </a>
+                </div>
+              </div>
 
-                {/* Workshop Location Visual + Interactive Map Toggle + Route Link */}
-                <div className="border border-white/[0.1] bg-[#101318]">
-                  <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-[#0A0C10]">
-                    {showInteractiveMap ? (
-                      <iframe
-                        title="Розташування СТО U.CAR.ZT на карті Google Maps"
-                        src={SITE_CONFIG.googleMapsEmbedUrl}
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="h-full w-full border-0"
-                      />
-                    ) : (
-                      <>
-                        <img
-                          src="/images/workshop-bay.jpg"
-                          alt="Бокс автосервісу U.CAR.ZT на вул. Танкістів, 1 у Житомирі"
-                          className="h-full w-full object-cover opacity-65"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C10] via-[#0A0C10]/35 to-[#0A0C10]/20" />
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                          <div>
-                            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#DC2626]">
-                              <MapPin className="h-3.5 w-3.5" />
-                              <span>{SITE_CONFIG.district}</span>
-                            </div>
-                            <div className="mt-1 font-display text-base sm:text-lg font-medium uppercase tracking-[0.06em] text-[#F5F6F8]">
-                              {SITE_CONFIG.address}
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] p-4">
-                    <button
-                      type="button"
-                      onClick={() => setShowInteractiveMap((prev) => !prev)}
-                      className="inline-flex h-11 items-center justify-center gap-2 border border-white/20 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D1D5DB] transition hover:border-white/55 hover:text-white cursor-pointer"
-                    >
-                      <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
-                      <span>
-                        {showInteractiveMap
-                          ? "Показати фото боксу"
-                          : "Показати карту"}
-                      </span>
-                    </button>
-                    <a
-                      href={SITE_CONFIG.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center justify-center gap-2 border border-white/45 px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F5F6F8] transition hover:bg-[#F5F6F8] hover:text-[#07080A]"
-                    >
-                      <span>Прокласти маршрут</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
+              {/* 4. Route & Map Toggle */}
+              <div className="flex flex-col justify-center gap-2 p-4 sm:p-5 sm:border-t lg:border-t-0 border-white/[0.08]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
+                  Маршрут до боксу
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={SITE_CONFIG.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 border border-white/40 bg-white/[0.04] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5F6F8] transition hover:bg-[#F5F6F8] hover:text-[#07080A]"
+                  >
+                    <span>Google Maps</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowInteractiveMap((prev) => !prev)}
+                    className="inline-flex h-9 items-center justify-center gap-1.5 border border-white/15 bg-white/[0.03] px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D1D5DB] transition hover:border-white/55 hover:text-white cursor-pointer"
+                  >
+                    <span>{showInteractiveMap ? "Фото" : "Карта"}</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -674,9 +741,9 @@ export function LandingPage() {
       </main>
 
       {/* MINIMALIST FOOTER */}
-      <footer className="border-t border-white/[0.08] bg-[#050608] py-8 text-[#9CA3AF]">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-start sm:items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <UcarLogo size={32} />
+      <footer className="border-t border-white/[0.08] bg-[#050608] py-7 text-[#9CA3AF]">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <UcarLogo size={30} />
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
             <span>{SITE_CONFIG.address}</span>
@@ -688,43 +755,18 @@ export function LandingPage() {
             </a>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <a
-              href={SITE_CONFIG.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram СТО U.CAR.ZT"
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[#29B6F6] transition hover:border-[#29B6F6]"
-            >
-              <TelegramIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={SITE_CONFIG.viberUrl}
-              aria-label="Viber СТО U.CAR.ZT"
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[#8B7CF6] transition hover:border-[#8B7CF6]"
-            >
-              <ViberIcon className="h-4 w-4" />
-            </a>
+          <div className="flex flex-wrap items-center gap-4">
             <a
               href={SITE_CONFIG.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram СТО U.CAR.ZT"
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[#D1D5DB] transition hover:border-white/60 hover:text-white"
+              className="inline-flex h-9 items-center gap-2 border border-white/15 bg-white/[0.03] px-3.5 text-[11px] font-medium text-[#E5E7EB] transition hover:border-white/55 hover:text-white"
             >
-              <Instagram className="h-4 w-4" />
+              <Instagram className="h-3.5 w-3.5 text-[#E5E7EB]" />
+              <span>Ми в інстаграмі</span>
             </a>
-            <a
-              href={SITE_CONFIG.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Google Maps СТО U.CAR.ZT"
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[#D1D5DB] transition hover:border-white/60 hover:text-white"
-            >
-              <MapPin className="h-4 w-4" />
-            </a>
-            <span className="pl-2 text-[11px] text-[#6B7280]">
-              © 2020–2026 U.CAR.ZT
+            <span className="text-[11px] text-[#6B7280]">
+              © 2020–2026 СТО U.CAR.ZT
             </span>
           </div>
         </div>

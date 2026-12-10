@@ -142,7 +142,7 @@ export function BookingForm({
   }
 
   const inputBase =
-    "h-11 w-full border bg-[#090B0E] px-3.5 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition";
+    "h-12 w-full border bg-[#0A0C10] px-4 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -150,7 +150,7 @@ export function BookingForm({
         <div>
           <label
             htmlFor={`name-${source}`}
-            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B4BAC6]"
           >
             Ваше ім’я *
           </label>
@@ -170,7 +170,7 @@ export function BookingForm({
             className={`${inputBase} ${
               fieldError === "name"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-white/65"
+                : "border-white/15 focus:border-white/75 focus:bg-[#0D1016]"
             }`}
           />
           {fieldError === "name" && errorMessage && (
@@ -181,7 +181,7 @@ export function BookingForm({
         <div>
           <label
             htmlFor={`phone-${source}`}
-            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B4BAC6]"
           >
             Телефон *
           </label>
@@ -201,7 +201,7 @@ export function BookingForm({
             className={`${inputBase} ${
               fieldError === "phone"
                 ? "border-red-500 focus:border-red-400"
-                : "border-white/15 focus:border-white/65"
+                : "border-white/15 focus:border-white/75 focus:bg-[#0D1016]"
             }`}
           />
           {fieldError === "phone" && errorMessage && (
@@ -214,7 +214,7 @@ export function BookingForm({
         <div>
           <label
             htmlFor={`car-${source}`}
-            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B4BAC6]"
           >
             Автомобіль
           </label>
@@ -224,21 +224,21 @@ export function BookingForm({
             placeholder="Напр., BMW F30"
             value={car}
             onChange={(e) => setCar(e.target.value)}
-            className={`${inputBase} border-white/15 focus:border-white/65`}
+            className={`${inputBase} border-white/15 focus:border-white/75 focus:bg-[#0D1016]`}
           />
         </div>
 
         <div>
           <label
             htmlFor={`service-${source}`}
-            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B4BAC6]"
           >
             Послуга
           </label>
           <div className="relative">
             <div
               aria-hidden="true"
-              className="flex h-11 w-full items-center justify-between gap-2 border border-white/15 bg-[#090B0E] px-3.5 text-sm transition peer-focus:border-white/65"
+              className="flex h-12 w-full items-center justify-between gap-2 border border-white/15 bg-[#0A0C10] px-4 text-sm transition peer-focus:border-white/75 peer-focus:bg-[#0D1016]"
             >
               <span
                 className={`truncate ${
@@ -253,7 +253,7 @@ export function BookingForm({
               id={`service-${source}`}
               value={service}
               onChange={(e) => setService(e.target.value)}
-              className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 bg-[#090B0E] text-[#F5F6F8]"
+              className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0 bg-[#0A0C10] text-[#F5F6F8]"
             >
               <option value="">Оберіть послугу</option>
               {SERVICES.map((item) => (
@@ -273,17 +273,17 @@ export function BookingForm({
         <div>
           <label
             htmlFor={`comment-${source}`}
-            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8B0BC]"
+            className="block mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B4BAC6]"
           >
             Коментар або бажаний час
           </label>
           <textarea
             id={`comment-${source}`}
-            rows={2}
-            placeholder="Коротко опишіть задачу або зручний час візиту"
+            rows={3}
+            placeholder="Опишіть задачу, вкажіть VIN-код або зручний час візиту"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            className="w-full border border-white/15 bg-[#090B0E] px-3.5 py-2.5 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition focus:border-white/65 resize-none"
+            className="w-full border border-white/15 bg-[#0A0C10] px-4 py-3 text-sm text-[#F5F6F8] placeholder:text-[#7E8594] outline-none transition focus:border-white/75 focus:bg-[#0D1016] resize-none"
           />
         </div>
       )}
@@ -294,11 +294,11 @@ export function BookingForm({
         </p>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+      <div className="pt-2">
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-12 items-center justify-center gap-2.5 bg-[#F5F6F8] px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#07080A] transition hover:bg-white active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+          className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2.5 bg-[#F5F6F8] px-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#07080A] transition hover:bg-white active:scale-[0.99] disabled:opacity-60 cursor-pointer"
         >
           {status === "submitting" ? (
             <>
@@ -312,10 +312,6 @@ export function BookingForm({
             </>
           )}
         </button>
-
-        <span className="text-[11px] text-[#9CA3AF]">
-          Відповідаємо з 09:00 · Без передоплати
-        </span>
       </div>
     </form>
   );
